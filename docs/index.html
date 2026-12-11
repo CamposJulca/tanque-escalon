@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Por qué las cosas tardan en reaccionar? · Un tanque lo explica</title>
+<meta name="description" content="Una explicación visual, sin fórmulas, de cómo reacciona un sistema cuando lo empujas: un tanque con un hueco, una llave y mucha paciencia.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="portada">
+  <div class="portada-texto">
+    <p class="antetitulo">Una historia con agua</p>
+    <h1>¿Por qué las cosas tardan en reaccionar?</h1>
+    <p class="bajada">Abres la llave de la ducha y el agua no cambia de una vez. Le subes al volumen de una red y los mensajes no llegan más rápido enseguida. Detrás de las dos cosas hay la misma idea, y se entiende con <b>un tanque que tiene un hueco</b>.</p>
+    <a class="boton-grande" href="#escena1">Empezar ↓</a>
+  </div>
+  <div class="portada-animacion"><canvas id="cPortada"></canvas></div>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section class="escena" id="escena1">
+  <div class="numero">1</div>
+  <div class="texto">
+    <h2>Un tanque con un hueco</h2>
+    <p>Imagina un tanque que se llena por arriba con una llave y se vacía por un hueco abajo.</p>
+    <p>Lo curioso es el hueco: <b>mientras más lleno está el tanque, más rápido sale el agua</b>, porque el peso del agua la empuja. Con poquita agua, sale un chorrito; lleno, sale a chorro.</p>
+    <p class="prueba">Pruébalo: mueve el nivel con tus manos y mira el chorro de salida.</p>
+    <label class="control">Nivel del agua <input type="range" id="e1Nivel" min="0" max="12" step="0.1" value="3"></label>
+  </div>
+  <div class="visual"><canvas id="c1" class="tanque"></canvas></div>
+</section>
+
+<!-- 2 -->
+<section class="escena" id="escena2">
+  <div class="numero">2</div>
+  <div class="texto">
+    <h2>El agua siempre encuentra su nivel</h2>
+    <p>Ahora abre la llave y espera. El nivel sube, el chorro de salida crece… hasta que <b>sale exactamente lo mismo que entra</b>. Ahí el tanque se queda quieto.</p>
+    <p>Ese nivel quieto se llama <span class="termino">punto de operación</span>. Cada posición de la llave tiene el suyo.</p>
+    <label class="control">¿Cuánto abres la llave? <input type="range" id="e2Llave" min="0" max="1.7" step="0.05" value="0.8"></label>
+    <p class="nota" id="e2Estado"></p>
+  </div>
+  <div class="visual"><canvas id="c2" class="tanque"></canvas></div>
+</section>
+
+<!-- 3 -->
+<section class="escena ancha" id="escena3">
+  <div class="numero">3</div>
+  <div class="texto">
+    <h2>Abrir la llave de golpe</h2>
+    <p>El tanque está quieto. De pronto abres la llave un poco más, <b>de un solo golpe</b>, y la dejas así. A esto los ingenieros le dicen <span class="termino">prueba del escalón</span>: es la forma más sencilla de conocer a un sistema.</p>
+    <p>Mira la gráfica: el nivel no salta. Sube rápido al principio y cada vez más despacio, como quien llega cansado a la meta. Con esa curva se miden dos cosas:</p>
+    <ul class="dos">
+      <li><span class="ficha azul">K</span> <b>Cuánto sube</b> al final por cada poquito que abriste la llave.</li>
+      <li><span class="ficha naranja">τ</span> <b>Qué tan rápido</b>: el tiempo que tarda en recorrer casi dos tercios (63 %) del camino.</li>
+    </ul>
+    <div class="botones">
+      <button id="e3Subir" class="boton">Abrir más la llave</button>
+      <button id="e3Bajar" class="boton secundario">Volver a como estaba</button>
+    </div>
+    <p class="nota" id="e3Resultado">Pulsa el botón y mira la gráfica.</p>
+  </div>
+  <div class="visual doble">
+    <canvas id="c3" class="tanque"></canvas>
+    <canvas id="g3" class="grafica"></canvas>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="escena ancha" id="escena4">
+  <div class="numero">4</div>
+  <div class="texto">
+    <h2>Depende de qué tan lleno esté</h2>
+    <p>Aquí viene lo sorprendente. Dos tanques idénticos: uno casi vacío y otro casi lleno. A los dos les abrimos la llave <b>exactamente lo mismo</b>.</p>
+    <p>El tanque lleno <b>sube más y tarda más</b>. El mismo empujón produce reacciones distintas según dónde esté parado el sistema. Por eso un ingeniero nunca dice solo "K vale tanto": dice <i>"K vale tanto <b>en este punto de operación</b>"</i>.</p>
+    <div class="botones">
+      <button id="e4Subir" class="boton">Abrir la llave a los dos</button>
+      <button id="e4Bajar" class="boton secundario">Volver</button>
+    </div>
+    <p class="nota" id="e4Resultado"></p>
+  </div>
+  <div class="visual triple">
+    <canvas id="c4a" class="tanque chico"></canvas>
+    <canvas id="c4b" class="tanque chico"></canvas>
+    <canvas id="g4" class="grafica"></canvas>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="escena ancha" id="escena5">
+  <div class="numero">5</div>
+  <div class="texto">
+    <h2>Una tubería larga</h2>
+    <p>Ahora la llave está lejos y el agua tiene que recorrer una tubería larga antes de caer al tanque. Abres la llave… y <b>no pasa nada</b>. Unos segundos después, el tanque se entera.</p>
+    <p>Ese rato en que "no pasa nada" se llama <span class="termino">tiempo muerto</span>. Es la ducha que tarda en calentarse: el agua caliente ya salió del calentador, pero todavía viene por el tubo.</p>
+    <p>Y es peligroso: si no lo tienes en cuenta, sigues abriendo la llave porque "no pasa nada", y cuando llega, llega todo junto.</p>
+    <div class="botones">
+      <button id="e5Subir" class="boton">Abrir más la llave</button>
+      <button id="e5Bajar" class="boton secundario">Volver</button>
+    </div>
+    <p class="nota" id="e5Resultado"></p>
+  </div>
+  <div class="visual doble">
+    <canvas id="c5" class="tanque"></canvas>
+    <canvas id="g5" class="grafica"></canvas>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="escena ancha" id="escena6">
+  <div class="numero">6</div>
+  <div class="texto">
+    <h2>Mirar con los ojos entrecerrados</h2>
+    <p>Hasta ahora vimos el nivel perfecto. En la vida real lo miras con un sensor que <b>tiembla un poco</b> (ruido) y que <b>toma una foto cada tanto</b>, no todo el tiempo.</p>
+    <p>Si las fotos son muy espaciadas, la subida rápida cae entre dos fotos y <b>ya no puedes saber qué tan rápido reaccionó</b>. Ves dónde empezó y dónde terminó, pero el camino se pierde.</p>
+    <label class="control">Una foto cada <output id="e6vP">1</output> s <input type="range" id="e6Periodo" min="0.3" max="6" step="0.1" value="1"></label>
+    <label class="control">Temblor del sensor <input type="range" id="e6Ruido" min="0" max="1.5" step="0.05" value="0.3"></label>
+    <div class="botones">
+      <button id="e6Subir" class="boton">Abrir más la llave</button>
+      <button id="e6Bajar" class="boton secundario">Volver</button>
+    </div>
+  </div>
+  <div class="visual doble">
+    <canvas id="c6" class="tanque"></canvas>
+    <canvas id="g6" class="grafica"></canvas>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="escena" id="escena7">
+  <div class="numero">7</div>
+  <div class="texto">
+    <h2>Cuando entra más de lo que puede salir</h2>
+    <p>El hueco tiene un límite: con el tanque lleno, sale lo máximo que puede salir. Si abres la llave por encima de eso, ya no hay nivel de reposo posible.</p>
+    <p>El agua sube y sube sin parar… <b>hasta que se rebosa</b>. El tanque deja de "acomodarse" y simplemente se llena. Todo lo que entra de más se pierde.</p>
+    <label class="control">¿Cuánto abres la llave? <input type="range" id="e7Llave" min="0" max="2.4" step="0.05" value="1.2"></label>
+    <p class="nota" id="e7Estado"></p>
+  </div>
+  <div class="visual"><canvas id="c7" class="tanque"></canvas></div>
+</section>
+
+<!-- 8 -->
+<section class="escena final" id="escena8">
+  <div class="numero">8</div>
+  <div class="texto">
+    <h2>¿Y esto qué tiene que ver con internet?</h2>
+    <p>Todo. Cuando muchos mensajes viajan por una red, hacen fila esperando su turno, como el agua en el tanque. Cambia el agua por mensajes y es la misma historia:</p>
+    <div class="tabla-equivalencias">
+      <div class="fila cabeza"><span>En el tanque</span><span>En una red</span></div>
+      <div class="fila"><span>💧 La llave</span><span>📨 Los mensajes que llegan por segundo</span></div>
+      <div class="fila"><span>🕳️ El hueco</span><span>🚦 Cuántos mensajes puede despachar la red</span></div>
+      <div class="fila"><span>📏 El nivel</span><span>⏳ Cuántos esperan en fila (y por eso, cuánto tardan)</span></div>
+      <div class="fila"><span>🐢 Lleno reacciona más</span><span>Con la red cargada, un poco más de tráfico demora mucho más</span></div>
+      <div class="fila"><span>🚿 La tubería larga</span><span>El tiempo que tarda un mensaje en viajar</span></div>
+      <div class="fila"><span>📷 Fotos espaciadas</span><span>Medir el retardo cada tanto y perderse lo rápido</span></div>
+      <div class="fila"><span>🌊 Se rebosa</span><span>La fila se llena y los mensajes se pierden</span></div>
+    </div>
+    <p>En mi investigación doctoral estudio una vuelta de tuerca más: ¿qué pasa cuando <b>el que abre la llave es el mismo que mira el nivel</b>, y lo mira a través de esa misma fila? Esa historia está en el <a href="https://camposjulca.github.io/delayed-feedback-sim/">simulador de retardo</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Hecho por <b>Cristhiam Daniel Campos Julca</b> · Doctorado en Ingeniería, Universidad Nacional de Colombia ·
+  <a href="https://github.com/CamposJulca/tanque-escalon">Código en GitHub</a>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
